@@ -79,14 +79,9 @@ function setupLanguage() {
 }
 
 // Initialize Map
-const map = L.map('map').setView([35.6895, 139.6917], 10); // Default to Tokyo
+const map = L.map('map', { maxZoom: 20 }).setView([35.6895, 139.6917], 10); // Default to Tokyo
 
-// Add CartoDB Positron Tiles (Light Gray)
-L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
-    subdomains: 'abcd',
-    maxZoom: 20
-}).addTo(map);
+// No basemap: this tool only draws points and their buffers.
 
 // State
 let rawCSVData = null;     // Raw parsed CSV data
