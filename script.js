@@ -79,9 +79,27 @@ function setupLanguage() {
 }
 
 // Initialize Map
-const map = L.map('map', { maxZoom: 20 }).setView([35.6895, 139.6917], 10); // Default to Tokyo
+const map = L.map('map', { minZoom: 2, maxZoom: 20 }).setView([35.6895, 139.6917], 10); // Default to Tokyo
 
-// No basemap: this tool only draws points and their buffers.
+// Basemap: GSI pale map tiles (no API key; attribution with a link to the tile list is required)
+// https://maps.gsi.go.jp/development/ichiran.html
+L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png', {
+    attribution: '<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">地理院タイル</a>',
+    minZoom: 2,
+    maxNativeZoom: 18,
+    maxZoom: 20
+}).addTo(map);
+
+// Small-scale pale tiles (zoom 2-8) also require the shoreline data credit.
+const GSI_SHORELINE_CREDIT = 'Shoreline data is derived from: United States. National Imagery and Mapping Agency. "Vector Map Level 0 (VMAP0)." Bethesda, MD: Denver, CO: The Agency; USGS Information Services, 1997.';
+function updateShorelineCredit() {
+    map.attributionControl.removeAttribution(GSI_SHORELINE_CREDIT);
+    if (map.getZoom() <= 8) {
+        map.attributionControl.addAttribution(GSI_SHORELINE_CREDIT);
+    }
+}
+map.on('zoomend', updateShorelineCredit);
+updateShorelineCredit();
 
 // State
 let rawCSVData = null;     // Raw parsed CSV data
