@@ -13,6 +13,7 @@ body {
     width: 100%;
     /* height: 100%; removed to prevent overflow with top offset */
     z-index: 1;
+    background: #ffffff;
 }
 
 .panel {
